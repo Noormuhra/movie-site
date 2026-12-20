@@ -15,15 +15,17 @@ function AddMovieForm({ onAdd }) {
   const [error, setError] = useState("");
 
   function handleChange(e) {
-    const { name, value, type, checked } = e.target;
-    setForm({ ...form, [name]: type === "check" ? checked : value });
-  }
+  const { name, value, type, checked } = e.target;
+  setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+}
 
   function handleSubmit(e) {
-    if (form.title.trim() === "") {
-      setError("כתבו את שם הסרט");
-      return;
-    }
+  e.preventDefault();
+
+  if (form.title.trim() === "") {
+    setError("כתבו את שם הסרט");
+    return;
+  }
 
     onAdd({
       id: Date.now(),
