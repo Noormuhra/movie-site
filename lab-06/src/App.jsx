@@ -6,6 +6,7 @@ import MoviePage from "./pages/MoviePage.jsx";
 import ActorsPage from "./pages/ActorsPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import GenresPage from "./pages/GenresPage.jsx";
+import GenrePage from "./pages/GenrePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { movies } from "./data/movies.js";
 
@@ -24,6 +25,7 @@ function App() {
         <Route path="/actors" element={<ActorsPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/genres" element={<GenresPage movies={movieList} />} />
+        <Route path="/genres/:name" element={<GenrePage movies={movieList} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
