@@ -1,11 +1,23 @@
-import { movies } from "../data/movies.js";
+import { Link, useParams } from "react-router";
 import { actors } from "../data/actors.js";
 import "./MoviePage.css";
 
-// זמנית: העמוד מציג תמיד את הסרט הראשון
-const movie = movies[0];
+function MoviePage({ movies }) {
+  const { id } = useParams();
+  const movie = movies.find(movie => movie.id === Number(id));
 
-function MoviePage() {
+  if (!movie) {
+    return (
+      <section className="page__intro">
+        <h1>הסרט לא נמצא</h1>
+        <p>אין בקטלוג סרט עם המספר {id}.</p>
+        <Link className="btn" to="/">
+          חזרה לקטלוג
+        </Link>
+      </section>
+    );
+  }
+
   const cast = actors.filter(actor => actor.movieIds.includes(movie.id));
 
   return (
@@ -36,9 +48,9 @@ function MoviePage() {
           </ul>
         )}
 
-        <a className="btn" href="/">
+        <Link className="btn" to="/">
           חזרה לקטלוג
-        </a>
+        </Link>
       </div>
     </article>
   );
