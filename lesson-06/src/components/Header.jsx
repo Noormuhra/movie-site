@@ -1,28 +1,27 @@
+import { Link, NavLink } from "react-router";
 import "./Header.css";
 
-function Header({ page, onPageChange }) {
+function Header() {
   return (
     <header className="header">
       <div className="header__inner container">
-        <a className="header__logo" href="/">
+        <Link className="header__logo" to="/">
           <span className="header__logo-mark">▶</span>
           CinemaClub
-        </a>
+        </Link>
         <nav className="header__nav">
-          <button
-            className={page === "movies" ? "header__link header__link--active" : "header__link"}
-            onClick={() => onPageChange("movies")}
-          >
+          <NavLink className="header__link" to="/">
             סרטים
-          </button>
-          <button
-            className={page === "actors" ? "header__link header__link--active" : "header__link"}
-            onClick={() => onPageChange("actors")}
-          >
+          </NavLink>
+          <NavLink className="header__link" to="/actors">
             שחקנים
-          </button>
-          <a className="header__link" href="/">הרשימה שלי</a>
-          <a className="header__link" href="/">אודות</a>
+          </NavLink>
+          <NavLink className="header__link" to="/my-list">
+            הרשימה שלי
+          </NavLink>
+          <NavLink className="header__link" to="/about">
+            אודות
+          </NavLink>
         </nav>
       </div>
     </header>
